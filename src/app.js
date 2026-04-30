@@ -17,7 +17,11 @@ const app = express();
 // Security middleware
 app.use(helmet());
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:3001',
+  // Gunakan Array [] untuk mendaftarkan banyak alamat
+  origin: [
+    'https://frontend-cs-sbd-10.vercel.app', 
+    'http://localhost:3001'
+  ],
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
